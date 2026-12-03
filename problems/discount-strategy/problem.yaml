@@ -1,29 +1,18 @@
 slug: discount-strategy
-title: Checkout Promotions
-summary: Promo codes for a working checkout service, designed to survive stacking rules, expiry dates and customer tiers.
-difficulty: medium
+title: Discount Strategy
+summary: "Shopping cart whose total is computed by interchangeable discount strategies: none, percent-off and flat-off."
+difficulty: easy
 kind: implement
-domain: Pricing · Checkout
 patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
-languages: [typescript, python]
+languages: [javascript, typescript, python, go]
 entry:
-  typescript: checkout/checkout-service.ts
-  python: checkout/checkout_service.py
-readonly:
-  - promotions/models.*
+  javascript: cart.js
+  typescript: cart.ts
+  python: cart.py
+  go: cart.go
 stages:
-  - id: promos
-    title: Promo codes
-    checks:
-      - forbid: "SAVE10|FLAT500|BOGO|WEEKEND20|gold"
-        in: [checkout/**, cart/**]
-        message: Checkout and cart shouldn't know specific promotions
-  - id: stacking
-    title: Stacking and caps
-    frozen: [checkout/**, cart/**]
-  - id: tiers
-    title: Time and tiers
-    frozen: [checkout/**, cart/**, customers/**]
+  - id: cart
+    title: Discountable cart

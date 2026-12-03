@@ -60,7 +60,7 @@ stages:
 - Tests use `test(name, fn)` and `assertEqual(actual, expected)`. Test file names must be unique across stages.
 - No network or packages: relative imports only in JS/TS; no `js`, `urllib`, `http`, `socket`, `subprocess` in Python; no `net` (except `net/url` and `net/netip`), `os/exec`, `os/signal`, `plugin`, `syscall`, `unsafe` in Go.
 - Max 40 starter and test files per stage, 200 KB per problem.
-- Write the problem as a small working service plus a ticket; the user's module is what's missing (see `problems/discount-strategy`). Every part's requirements are visible from the start, so later parts must not contradict earlier tests.
+- Write the problem as a small working service plus a ticket; the user's module is what's missing (see `problems/checkout-promotions`). Every part's requirements are visible from the start, so later parts must not contradict earlier tests.
 - Tests should only use the entry point (`entry`), the way the rest of the system would; the build warns when a test imports another module.
 
 ## Language conventions
