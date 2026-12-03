@@ -24,3 +24,6 @@ stages:
   - id: stacking
     title: Stacking and caps
     frozen: [checkout/**, cart/**]
+  - id: tiers
+    title: Time and tiers
+    frozen: [checkout/**, cart/**, customers/**]
