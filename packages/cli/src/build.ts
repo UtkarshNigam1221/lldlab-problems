@@ -55,6 +55,7 @@ export function buildIndex(problems: CompiledProblem[], now = new Date()): Probl
         languages: p.meta.languages,
         stages: p.stages.map((s) => ({ id: s.id, title: s.title })),
         ...(p.meta.domain !== undefined && { domain: p.meta.domain }),
+        ...(p.meta.unlisted && { unlisted: true }),
       })),
   };
 }

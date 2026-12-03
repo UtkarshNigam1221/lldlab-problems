@@ -49,6 +49,7 @@ stages:
 
 - `kind`: `implement` (build the missing piece of a working service), `refactor` (restructure working but rigid code; the tests already pass) or `debug` (fix failing tests).
 - `domain`: shown instead of `patterns` until the problem is solved, so the pattern isn't a spoiler.
+- `unlisted: true`: retires a problem. Slugs are permanent, so it stays published (drafts, past submissions and direct links keep working), but the site leaves it out of its lists. Use it when a problem is replaced by a new slug.
 - `frozen` (per part): globs that become read-only from that part on. Not allowed on the first part (use `readonly`). Each frozen file gets a check that it is unchanged since its part unlocked.
 - `checks` (per part): `{ forbid: <regex>, in: [<globs>], message: <shown on failure> }`. The regex must not match any file matching `in`; checks apply from their part on, and the reference solution must pass them. Avoid nested quantifiers such as `(a+)+`; the build rejects them.
 

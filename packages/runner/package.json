@@ -1,6 +1,6 @@
 {
   "name": "lldlab-runner",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "In-browser test runner for LLDLab problems: JavaScript, TypeScript, Python (Pyodide) and Go (Yaegi)",
   "license": "MIT",
   "type": "module",

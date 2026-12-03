@@ -116,6 +116,13 @@ describe('design fields', () => {
     expect(buildIndex([p]).problems[0].domain).toBe('Pricing · Checkout');
   });
 
+  it('marks unlisted problems in the index and leaves the field out otherwise', () => {
+    const src = promo();
+    expect(buildIndex([compileProblem(src)]).problems[0]).not.toHaveProperty('unlisted');
+    src.meta.unlisted = true;
+    expect(buildIndex([compileProblem(src)]).problems[0].unlisted).toBe(true);
+  });
+
   it('writes no review file for a problem without review.md', () => {
     const src = loadProblem(fileURLToPath(new URL('../fixtures/good/hello', import.meta.url))).source!;
     const p = compileProblem(src);

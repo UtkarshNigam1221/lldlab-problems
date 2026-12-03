@@ -71,6 +71,7 @@ describe('loadProblem', () => {
   it('leaves the new fields out for problems that do not use them', () => {
     const { source } = loadProblem(fx('good/hello'));
     expect(source!.meta.domain).toBeUndefined();
+    expect(source!.meta.unlisted).toBeUndefined();
     expect(source!.meta.brief).toBeUndefined();
     expect(source!.review).toBeUndefined();
     expect(source!.stages.map((s) => [s.frozen, s.checks])).toEqual([[[], []], [[], []]]);

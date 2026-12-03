@@ -124,6 +124,7 @@ export function loadProblem(dir: string): { source?: ProblemSource; issues: Issu
     readonly: y.readonly ?? [],
   };
   if (y.domain !== undefined) meta.domain = y.domain;
+  if (y.unlisted) meta.unlisted = true;
   const brief = readText(path.join(dir, 'README.md'));
   if (brief !== undefined) meta.brief = brief;
 
