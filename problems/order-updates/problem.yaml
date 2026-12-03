@@ -21,3 +21,6 @@ stages:
       - forbid: '\.(send|track|award|post)\('
         in: [orders/**]
         message: The order service shouldn't send updates itself; it reports what changed
+  - id: preferences
+    title: Opt-outs, points and failures
+    frozen: [orders/**, customers/**, messaging/**, analytics/**, loyalty/**]
