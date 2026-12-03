@@ -21,3 +21,6 @@ stages:
       - forbid: "SAVE10|FLAT500|BOGO|WEEKEND20|gold"
         in: [checkout/**, cart/**]
         message: Checkout and cart shouldn't know specific promotions
+  - id: stacking
+    title: Stacking and caps
+    frozen: [checkout/**, cart/**]
