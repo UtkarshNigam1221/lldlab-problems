@@ -1,0 +1,23 @@
+slug: order-updates
+title: Order Updates
+summary: Customer emails, texts and analytics for a working order service, designed to survive opt-outs, failing channels and merchant webhooks.
+difficulty: medium
+kind: implement
+domain: Fulfilment · Messaging
+patterns: [observer]
+tags: []
+authors: [UtkarshNigam1221]
+timeLimitMs: 5000
+languages: [typescript, python]
+entry:
+  typescript: orders/order-service.ts
+  python: orders/order_service.py
+readonly:
+  - notifications/models.*
+stages:
+  - id: updates
+    title: Order updates
+    checks:
+      - forbid: '\.(send|track|award|post)\('
+        in: [orders/**]
+        message: The order service shouldn't send updates itself; it reports what changed
