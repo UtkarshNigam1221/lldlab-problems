@@ -15,6 +15,7 @@
     "difficulty": { "enum": ["easy", "medium", "hard"] },
     "kind": { "enum": ["implement", "refactor", "debug"] },
     "domain": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "unlisted": { "type": "boolean" },
     "patterns": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true },
     "tags": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true },
     "authors": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9-]{1,39}$" } },

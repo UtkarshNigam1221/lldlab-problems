@@ -28,6 +28,8 @@ export interface ProblemMeta {
   domain?: string;
   /** The ticket: the problem folder's README.md. */
   brief?: string;
+  /** Still published (slugs are permanent) but left out of listings: a retired or replaced problem. */
+  unlisted?: boolean;
 }
 
 export interface CompiledLanguageStage {
@@ -66,6 +68,8 @@ export interface IndexEntry {
   languages: Language[];
   stages: { id: string; title: string }[];
   domain?: string;
+  /** Left out of listings; open by direct link, drafts and past submissions only. */
+  unlisted?: boolean;
 }
 
 export interface ProblemIndex {

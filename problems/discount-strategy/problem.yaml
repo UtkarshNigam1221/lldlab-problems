@@ -3,6 +3,8 @@ title: Discount Strategy
 summary: "Shopping cart whose total is computed by interchangeable discount strategies: none, percent-off and flat-off."
 difficulty: easy
 kind: implement
+# Replaced by checkout-promotions. Kept published for existing drafts and submissions.
+unlisted: true
 patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]
