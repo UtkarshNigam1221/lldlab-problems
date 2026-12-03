@@ -1,0 +1,29 @@
+slug: checkout-promotions
+title: Checkout Promotions
+summary: Promo codes for a working checkout service, designed to survive stacking rules, expiry dates and customer tiers.
+difficulty: medium
+kind: implement
+domain: Pricing · Checkout
+patterns: [strategy]
+tags: []
+authors: [UtkarshNigam1221]
+timeLimitMs: 5000
+languages: [typescript, python]
+entry:
+  typescript: checkout/checkout-service.ts
+  python: checkout/checkout_service.py
+readonly:
+  - promotions/models.*
+stages:
+  - id: promos
+    title: Promo codes
+    checks:
+      - forbid: "SAVE10|FLAT500|BOGO|WEEKEND20|gold"
+        in: [checkout/**, cart/**]
+        message: Checkout and cart shouldn't know specific promotions
+  - id: stacking
+    title: Stacking and caps
+    frozen: [checkout/**, cart/**]
+  - id: tiers
+    title: Time and tiers
+    frozen: [checkout/**, cart/**, customers/**]
