@@ -1,0 +1,29 @@
+slug: parking-garage
+title: Parking Garage
+summary: Spot assignment for a working garage, designed to survive motorcycles, charging spots and room kept for vans.
+difficulty: medium
+kind: implement
+domain: Parking · Operations
+patterns: [strategy]
+tags: []
+authors: [UtkarshNigam1221]
+timeLimitMs: 5000
+languages: [typescript, go]
+entry:
+  typescript: garage/garage.ts
+  go: garage/garage.go
+readonly:
+  - vehicles/**
+  - lot/models.*
+stages:
+  - id: spots
+    title: Cars and vans
+    checks:
+      - forbid: "[Mm]otorcycle|[Cc]ompact|[Ll]arge|[Ee]lectric|\\b[Ee][Vv]\\b|\\b[Vv]ans?\\b|\\b[Cc]ars?\\b"
+        in: [garage/**, tickets/**]
+        message: The garage and tickets shouldn't know which vehicles fit which spots
+  - id: motorcycles
+    title: Motorcycles and chargers
+    frozen: [garage/**, tickets/**]
+  - id: vans
+    title: Room for vans

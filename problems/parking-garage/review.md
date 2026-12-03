@@ -1,4 +1,4 @@
-# Design review: Parking Lot
+# Design review: Parking Garage
 
 ## The reference design
 

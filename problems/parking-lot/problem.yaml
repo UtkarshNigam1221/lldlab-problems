@@ -1,29 +1,25 @@
 slug: parking-lot
 title: Parking Lot
-summary: Spot assignment for a working garage, designed to survive motorcycles, charging spots and room kept for vans.
+summary: Park and unpark vehicles by size, then add pluggable pricing and ticket history.
 difficulty: medium
 kind: implement
-domain: Parking · Operations
+# Replaced by parking-garage. Kept published for existing drafts and submissions.
+unlisted: true
 patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
 languages: [typescript, go]
 entry:
-  typescript: garage/garage.ts
-  go: garage/garage.go
+  typescript: src/lot.ts
+  go: lot/lot.go
 readonly:
-  - vehicles/**
-  - lot/models.*
+  - src/vehicle.ts
+  - vehicle/vehicle.go
 stages:
-  - id: spots
-    title: Cars and vans
-    checks:
-      - forbid: "[Mm]otorcycle|[Cc]ompact|[Ll]arge|[Ee]lectric|\\b[Ee][Vv]\\b|\\b[Vv]ans?\\b|\\b[Cc]ars?\\b"
-        in: [garage/**, tickets/**]
-        message: The garage and tickets shouldn't know which vehicles fit which spots
-  - id: motorcycles
-    title: Motorcycles and chargers
-    frozen: [garage/**, tickets/**]
-  - id: vans
-    title: Room for vans
+  - id: basic
+    title: Park and unpark
+  - id: pricing
+    title: Pluggable pricing
+  - id: history
+    title: Ticket history

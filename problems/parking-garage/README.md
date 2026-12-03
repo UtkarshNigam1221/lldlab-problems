@@ -1,4 +1,4 @@
-# Parking Lot
+# Parking Garage
 
 **Team:** Garage Operations · **Ticket:** PARK-7 · **Reviewer:** the operations lead
 

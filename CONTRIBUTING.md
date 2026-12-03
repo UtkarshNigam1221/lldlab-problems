@@ -15,13 +15,13 @@ problems/<slug>/
     tests/       this stage's tests (flat files)
 ```
 
-`<n>` is the stage's 1-based position in `stages`. See `problems/parking-lot` for a three-stage example and `problems/order-service-bugs` for a debug problem.
+`<n>` is the stage's 1-based position in `stages`. See `problems/parking-garage` or `problems/checkout-promotions` for a three-part design-depth example and `problems/order-service-bugs` for a debug problem.
 
 ## problem.yaml
 
 ```yaml
-slug: parking-lot              # permanent once merged
-title: Parking Lot
+slug: parking-garage           # permanent once merged
+title: Parking Garage
 summary: One line, 200 characters max.
 difficulty: medium             # easy | medium | hard
 kind: implement                # implement | refactor | debug
@@ -31,20 +31,20 @@ tags: []
 authors: [your-github-handle]
 timeLimitMs: 5000
 languages: [typescript, go]    # any of go, python, typescript, javascript
-entry:                         # the file that opens first
-  typescript: src/lot.ts
-  go: lot/lot.go
-readonly: ["src/vehicle.ts"]   # globs users can see but not edit
+entry:                         # the file that opens first; tests should only use it
+  typescript: garage/garage.ts
+  go: garage/garage.go
+readonly: ["vehicles/**"]      # globs users can see but not edit
 stages:
-  - id: basic
-    title: Park and unpark
+  - id: spots
+    title: Cars and vans
     checks:                    # design checks, from this part on (optional)
-      - forbid: "HourlyPricing|FlatPricing"
-        in: [src/lot.ts]
-        message: The lot shouldn't know specific pricing rules
-  - id: pricing
-    title: Pluggable pricing
-    frozen: [src/lot.ts]       # read-only from this part on (optional)
+      - forbid: "[Mm]otorcycle|[Cc]ompact"
+        in: [garage/**]
+        message: The garage shouldn't know which vehicles fit which spots
+  - id: motorcycles
+    title: Motorcycles and chargers
+    frozen: [garage/**]        # read-only from this part on (optional)
 ```
 
 - `kind`: `implement` (build the missing piece of a working service), `refactor` (restructure working but rigid code; the tests already pass) or `debug` (fix failing tests).
