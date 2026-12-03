@@ -32,20 +32,10 @@ export function compileProblem(src: ProblemSource): CompiledProblem {
     return stage;
   });
   // The review isn't in the compiled problem, but it is in the version: published versions are immutable, so an
-  // edited review publishes under a new version. Problems without one hash exactly as before.
-  const body = src.review === undefined ? { slug: src.slug, meta: src.meta, stages } : { slug: src.slug, meta: src.meta, stages, review: src.review };
+  // edited review publishes under a new version. JSON drops an undefined review, so problems without one hash as before.
+  const body = { slug: src.slug, meta: src.meta, stages, review: src.review };
   const version = createHash('sha256').update(json(body)).digest('hex').slice(0, 12);
   return { slug: src.slug, version, meta: src.meta, stages };
-}
-
-export interface CompiledReview {
-  slug: string;
-  version: string;
-  markdown: string;
-}
-
-export function compileReview(src: ProblemSource, version: string): CompiledReview | undefined {
-  return src.review === undefined ? undefined : { slug: src.slug, version, markdown: src.review };
 }
 
 export function buildIndex(problems: CompiledProblem[], now = new Date()): ProblemIndex {
@@ -69,8 +59,11 @@ export function buildIndex(problems: CompiledProblem[], now = new Date()): Probl
   };
 }
 
+/** A problem's review.md, published as v/<version>/<slug>.review.json. */
+export type Review = { slug: string; version: string; markdown: string };
+
 /** Write v/<version>/<slug>.json (and .review.json) for each problem, then index.json. Returns paths relative to outDir. */
-export function writeBuild(outDir: string, problems: CompiledProblem[], now = new Date(), reviews: CompiledReview[] = []): string[] {
+export function writeBuild(outDir: string, problems: CompiledProblem[], now = new Date(), reviews: Review[] = []): string[] {
   const written: string[] = [];
   const write = (rel: string, version: string, value: unknown) => {
     mkdirSync(path.join(outDir, 'v', version), { recursive: true });

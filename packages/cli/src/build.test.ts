@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { buildIndex, checkCompiledSize, checkSlugsKept, compileProblem, compileReview, stable, writeBuild } from './build';
+import { buildIndex, checkCompiledSize, checkSlugsKept, compileProblem, stable, writeBuild } from './build';
 import { loadProblem } from './load';
 
 const src = () => loadProblem(fileURLToPath(new URL('../fixtures/good/hello', import.meta.url))).source!;
@@ -110,7 +110,7 @@ describe('design fields', () => {
     const src = promo();
     const p = compileProblem(src);
     const out = mkdtempSync(path.join(os.tmpdir(), 'build-'));
-    const written = writeBuild(out, [p], new Date(0), [compileReview(src, p.version)!]);
+    const written = writeBuild(out, [p], new Date(0), [{ slug: src.slug, version: p.version, markdown: src.review! }]);
     expect(written).toContain(`v/${p.version}/promo.review.json`);
     expect(JSON.parse(readFileSync(path.join(out, `v/${p.version}/promo.review.json`), 'utf8'))).toEqual({ slug: 'promo', version: p.version, markdown: src.review });
     expect(buildIndex([p]).problems[0].domain).toBe('Pricing · Checkout');
@@ -119,7 +119,7 @@ describe('design fields', () => {
   it('writes no review file for a problem without review.md', () => {
     const src = loadProblem(fileURLToPath(new URL('../fixtures/good/hello', import.meta.url))).source!;
     const p = compileProblem(src);
-    expect(compileReview(src, p.version)).toBeUndefined();
+    expect(src.review).toBeUndefined();
     const out = mkdtempSync(path.join(os.tmpdir(), 'build-'));
     writeBuild(out, [p], new Date(0), []);
     expect(existsSync(path.join(out, `v/${p.version}/hello.review.json`))).toBe(false);

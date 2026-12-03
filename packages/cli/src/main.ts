@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { lockdown, type Language } from 'lldlab-runner';
-import { checkCompiledSize, checkSlugsKept, compileProblem, compileReview, fetchPublishedIndex, writeBuild } from './build';
+import { checkCompiledSize, checkSlugsKept, compileProblem, fetchPublishedIndex, writeBuild } from './build';
 import { staticChecks } from './checks/static';
 import { runChecks } from './checks/run';
 import type { Issue } from './issues';
@@ -79,7 +79,7 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
 
   if (command === 'build') {
     const compiled = sources.map((s) => ({ s, p: compileProblem(s) }));
-    const reviews = compiled.flatMap(({ s, p }) => compileReview(s, p.version) ?? []);
+    const reviews = compiled.flatMap(({ s, p }) => (s.review === undefined ? [] : [{ slug: s.slug, version: p.version, markdown: s.review }]));
     const written = writeBuild(values.out!, compiled.map(({ p }) => p), new Date(), reviews);
     io.log(`wrote ${written.length} files to ${values.out}`);
   }

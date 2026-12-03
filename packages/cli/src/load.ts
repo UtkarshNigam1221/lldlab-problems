@@ -38,6 +38,13 @@ export interface ProblemSource {
   review?: string;
 }
 
+/** Starter files of stages 0..stage merged. */
+export function starterThrough(src: ProblemSource, lang: Language, stage: number): Files {
+  const out: Files = {};
+  for (let i = 0; i <= stage; i++) Object.assign(out, src.stages[i].languages[lang]!.starter);
+  return out;
+}
+
 const schema = JSON.parse(readFileSync(new URL('../../../schema/problem.schema.json', import.meta.url), 'utf8'));
 const validate = new Ajv({ allErrors: true }).compile(schema);
 
@@ -154,5 +161,5 @@ export function loadProblem(dir: string): { source?: ProblemSource; issues: Issu
   }
 
   const review = readText(path.join(dir, 'review.md'));
-  return { source: { dir, slug, yamlSlug: y.slug, meta, stages, extraFolders, ...(review !== undefined && { review }) }, issues: [] };
+  return { source: { dir, slug, yamlSlug: y.slug, meta, stages, extraFolders, review }, issues: [] };
 }

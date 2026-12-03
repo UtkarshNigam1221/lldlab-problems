@@ -1,7 +1,7 @@
 import { checksThrough, evaluateChecks, frozenSnapshot, type Files, type Language, type RunOutput, type StageTests } from 'lldlab-runner';
 import { compileProblem } from '../build';
 import type { Issue } from '../issues';
-import type { ProblemSource } from '../load';
+import { starterThrough, type ProblemSource } from '../load';
 import type { Execute } from '../runtimes';
 
 export interface RunReport {
@@ -12,12 +12,6 @@ export interface RunReport {
   message?: string;
   ms: number;
   output: RunOutput;
-}
-
-function starterThrough(src: ProblemSource, lang: Language, stage: number): Files {
-  const out: Files = {};
-  for (let i = 0; i <= stage; i++) Object.assign(out, src.stages[i].languages[lang]!.starter);
-  return out;
 }
 
 function testsThrough(src: ProblemSource, lang: Language, stage: number): StageTests[] {

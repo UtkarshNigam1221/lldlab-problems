@@ -68,16 +68,10 @@ export function evaluateChecks(files: Files, checks: DesignCheck[]): CheckResult
 }
 
 /**
- * Evaluates the input's design checks now and returns a function that attaches the results to an output. Call it
- * before running any user code: code in the same realm could patch RegExp or Function and change the results.
+ * Evaluates the input's design checks now and returns the results with a function that attaches them to an output. Call it before
+ * running any user code: code in the same realm could patch RegExp or Function and change the results.
  */
-export function checkedBy(input: RunInput): ((output: RunOutput) => RunOutput) & { results?: CheckResult[] } {
-  if (!input.checks) return (output: RunOutput) => output;
-  const checks = evaluateChecks(input.files, input.checks);
-  return Object.assign((output: RunOutput) => ({ ...output, checks }), { results: checks });
-}
-
-/** The output with the input's design check results added (unchanged when the input has none). */
-export function withChecks(input: RunInput, output: RunOutput): RunOutput {
-  return checkedBy(input)(output);
+export function checkedBy(input: RunInput): { results?: CheckResult[]; attach: (output: RunOutput) => RunOutput } {
+  const results = input.checks && evaluateChecks(input.files, input.checks);
+  return { results, attach: (output) => (results ? { ...output, checks: results } : output) };
 }

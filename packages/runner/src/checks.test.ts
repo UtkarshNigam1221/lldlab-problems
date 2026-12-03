@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checksThrough, evaluateChecks, frozenSnapshot, isReadonlyAt, checkedBy, withChecks } from './checks';
+import { checksThrough, evaluateChecks, frozenSnapshot, isReadonlyAt, checkedBy } from './checks';
 import { runInputFor, unlockStage, type CompiledProblem } from './problem';
 
 const p: CompiledProblem = {
@@ -109,26 +109,18 @@ describe('runInputFor', () => {
   });
 });
 
-describe('withChecks', () => {
-  const checks = [{ kind: 'forbid' as const, stage: 's', name: 'n', pattern: 'X', in: ['*.js'] }];
-
+describe('checkedBy', () => {
   it('adds check results to any output, including a runtime that failed to load', () => {
+    const checks = [{ kind: 'forbid' as const, stage: 's', name: 'n', pattern: 'X', in: ['*.js'] }];
     const failed = { results: [], stdout: '', error: 'Failed to load python runtime: offline', runtimeLoadFailed: true };
-    expect(withChecks({ files: { 'a.js': 'X' }, tests: [], checks }, failed)).toEqual({
+    expect(checkedBy({ files: { 'a.js': 'X' }, tests: [], checks }).attach(failed)).toEqual({
       ...failed,
       checks: [{ name: 'n', stage: 's', passed: false, message: 'a.js:1 matches /X/' }],
     });
   });
 
-  it('leaves the output alone when the input has no checks', () => {
-    const out = { results: [], stdout: '' };
-    expect(withChecks({ files: {}, tests: [] }, out)).toBe(out);
-  });
-});
-
-describe('checkedBy', () => {
   it('evaluates checks before any user code runs, so patched globals cannot change the results', () => {
-    const attach = checkedBy({ files: { 'a.js': 'SAVE10' }, tests: [], checks: [{ kind: 'forbid', stage: 's', name: 'n', pattern: 'SAVE10', in: ['*.js'] }] });
+    const { attach } = checkedBy({ files: { 'a.js': 'SAVE10' }, tests: [], checks: [{ kind: 'forbid', stage: 's', name: 'n', pattern: 'SAVE10', in: ['*.js'] }] });
     const exec = RegExp.prototype.exec;
     RegExp.prototype.exec = () => null; // what user code in the same realm could do
     try {
@@ -140,6 +132,6 @@ describe('checkedBy', () => {
 
   it('attaches nothing when the input has no checks', () => {
     const out = { results: [], stdout: '' };
-    expect(checkedBy({ files: {}, tests: [] })(out)).toBe(out);
+    expect(checkedBy({ files: {}, tests: [] }).attach(out)).toBe(out);
   });
 });

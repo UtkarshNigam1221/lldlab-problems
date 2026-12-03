@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { globToRegExp, type Files, type Language } from 'lldlab-runner';
 import type { Issue } from '../issues';
-import type { ProblemSource } from '../load';
+import { starterThrough, type ProblemSource } from '../load';
 
 /**
  * True for a repeated group (`+`, `*` or `{…}` after it) whose body contains a quantifier or an alternation at any
@@ -38,12 +38,6 @@ export function nestsQuantifiers(re: string): boolean {
     }
   }
   return false;
-}
-
-function starterThrough(src: ProblemSource, lang: Language, stage: number): Files {
-  const out: Files = {};
-  for (let i = 0; i <= stage; i++) Object.assign(out, src.stages[i].languages[lang]!.starter);
-  return out;
 }
 
 const matchesSome = (glob: string, files: Files) => Object.keys(files).some((f) => globToRegExp(glob).test(f));

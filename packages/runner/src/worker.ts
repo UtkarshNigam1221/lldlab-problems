@@ -113,7 +113,7 @@ ctx.onmessage = async (e) => {
       error: `Failed to load ${lang} runtime: ${err instanceof Error ? err.message : String(err)}`,
       runtimeLoadFailed: true,
     };
-    ctx.postMessage({ type: 'done', output: checked(output) });
+    ctx.postMessage({ type: 'done', output: checked.attach(output) });
     return;
   }
   ctx.postMessage({ type: 'started', checks: checked.results });
@@ -124,5 +124,5 @@ ctx.onmessage = async (e) => {
     // Executors return errors as output; a throw means the runtime itself broke, so ask for a fresh worker.
     output = { results: [], stdout: '', error: err instanceof Error ? err.message : String(err), workerDead: true };
   }
-  ctx.postMessage({ type: 'done', output: checked({ ...output, stdout: capOutput(output.stdout) }) });
+  ctx.postMessage({ type: 'done', output: checked.attach({ ...output, stdout: capOutput(output.stdout) }) });
 };
