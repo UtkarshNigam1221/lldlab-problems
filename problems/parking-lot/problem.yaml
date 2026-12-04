@@ -3,6 +3,8 @@ title: Parking Lot
 summary: Park and unpark vehicles by size, then add pluggable pricing and ticket history.
 difficulty: medium
 kind: implement
+# Replaced by parking-garage. Kept published for existing drafts and submissions.
+unlisted: true
 patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]

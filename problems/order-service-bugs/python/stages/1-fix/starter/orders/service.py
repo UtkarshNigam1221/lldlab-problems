@@ -1,17 +1,24 @@
 class OrderService:
-    def __init__(self, repo):
+    """The order rules: placing, cancelling (with refunds) and revenue. Every caller goes through here."""
+
+    def __init__(self, repo, payments):
         self.repo = repo
+        self.payments = payments
 
     def place(self, customer, amount):
         if amount <= 0:
             raise ValueError("amount must be positive")
-        return self.repo.add(customer, amount)
+        order = self.repo.add(customer, amount)
+        self.payments.charge(order.id, order.amount)
+        return order
 
     def cancel(self, order_id):
         order = self.repo.get(order_id)
         if order is None:
             raise KeyError(order_id)
         order.status = "cancelled"
+        self.repo.save(order)
+        self.payments.refund(order.id, order.amount)
         return order
 
     def revenue(self, customer):
