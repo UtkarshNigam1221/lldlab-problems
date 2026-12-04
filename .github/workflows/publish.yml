@@ -43,7 +43,7 @@ jobs:
         run: |
           head=$(git ls-remote origin refs/heads/main | cut -f1)
           if [ "$head" = "$SHA" ]; then echo "publish=true" >> "$GITHUB_OUTPUT"; else echo "main is at $head, not $SHA; the newer commit publishes"; fi
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.current.outputs.publish == 'true'
         with:
           node-version: 22
@@ -54,7 +54,7 @@ jobs:
       # Validates every problem (including permanent slugs against the live index), then compiles; no solutions in dist/.
       - run: npm run problems -- build --out dist --published "$PROBLEMS_URL/index.json"
         if: steps.current.outputs.publish == 'true'
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         if: steps.current.outputs.publish == 'true'
         with:
           role-to-assume: ${{ vars.PROBLEMS_PUBLISH_ROLE_ARN }}
