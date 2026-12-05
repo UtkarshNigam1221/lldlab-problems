@@ -35,8 +35,11 @@ func (r *Router) Handle(method, path string, body map[string]any) (int, any) {
 
 func (r *Router) route(method string, parts []string, body map[string]any) (int, any, error) {
 	if method == "POST" && len(parts) == 1 && parts[0] == "orders" {
-		customer, _ := body["customer"].(string)
-		amount, _ := body["amount"].(int)
+		customer, okCustomer := body["customer"].(string)
+		amount, okAmount := body["amount"].(int)
+		if !okCustomer || !okAmount {
+			return 0, nil, Invalid("customer (a string) and amount (an int) are required")
+		}
 		order, err := r.service.Place(customer, amount)
 		if err != nil {
 			return 0, nil, err

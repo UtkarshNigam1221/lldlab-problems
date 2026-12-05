@@ -25,6 +25,12 @@ describe('main', () => {
     expect(lines).toContain('✗ hello: listed problems must offer go; add it to languages');
   });
 
+  it('--require-languages rejects an unknown language', async () => {
+    const { io, lines } = capture();
+    expect(await main(['validate', '--root', fx('good'), '--require-languages', 'typescript,golang'], io)).toBe(2);
+    expect(lines[0]).toBe('--require-languages: unknown golang; use javascript, typescript, python, go');
+  });
+
   it('validate fails with every issue listed', async () => {
     const { io, lines } = capture();
     expect(await main(['validate', '--root', fx('bad-schema')], io)).toBe(1);

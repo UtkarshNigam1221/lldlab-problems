@@ -93,5 +93,8 @@ func lldlabTests() {
 		fridayUTC := time.Date(2026, 10, 10, 2, 0, 0, 0, time.FixedZone("", 5*3600))
 		r := shopAt(fridayUTC, book(1000)).Checkout("c1", []string{"WEEKEND20"})
 		assertEqual(reasons(r), [][]string{{"WEEKEND20", "WEEKEND20 is only valid on weekends"}})
+		// 19:30 on Friday at -05:00 is already Saturday in UTC.
+		saturdayUTC := time.Date(2026, 10, 9, 19, 30, 0, 0, time.FixedZone("", -5*3600))
+		assertEqual(shopAt(saturdayUTC, book(1000)).Checkout("c1", []string{"WEEKEND20"}).Total, 800)
 	})
 }

@@ -51,7 +51,8 @@ export async function runChecks(src: ProblemSource, runtimes: Partial<Record<Lan
       let ms = Math.round(performance.now() - start);
       let message: string | undefined;
       const names = new Set(sol.results.filter((r) => r.stage === s.id).map((r) => r.name));
-      if (names.size) {
+      // A run that errored part-way has a partial list; comparing it would report tests as missing.
+      if (names.size && !sol.error) {
         const byLang = namesByStage.get(s.id) ?? new Map<Language, Set<string>>();
         namesByStage.set(s.id, byLang);
         byLang.set(lang, names);

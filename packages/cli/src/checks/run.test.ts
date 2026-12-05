@@ -121,6 +121,12 @@ describe('runChecks', () => {
       expect(issues.map((i) => i.message)).toContain("typescript stage greet: the solution doesn't run: boom");
     });
 
+    it('ignores a language whose solution errored part-way', async () => {
+      const partial: Execute = async (input) => ({ ...(await fake(['a'])(input)), error: 'boom' });
+      const { issues } = await runChecks(twoLanguages(), { javascript: fake(['a', 'b']), typescript: partial });
+      expect(parity(issues)).toEqual([]);
+    });
+
     it('skips parity for unlisted problems', async () => {
       const src = twoLanguages();
       src.meta.unlisted = true;

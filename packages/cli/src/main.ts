@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { lockdown, type Language } from 'lldlab-runner';
+import { LANGUAGES, lockdown, type Language } from 'lldlab-runner';
 import { checkCompiledSize, checkSlugsKept, compileProblem, fetchPublishedIndex, writeBuild } from './build';
 import { checkLanguages } from './checks/languages';
 import { staticChecks } from './checks/static';
@@ -32,6 +32,12 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
 
   const root = values.root!;
   const required = values['require-languages']!.split(',').filter(Boolean) as Language[];
+  const unknown = required.filter((l) => !LANGUAGES.includes(l));
+  if (unknown.length) {
+    io.log(`--require-languages: unknown ${unknown.join(', ')}; use ${LANGUAGES.join(', ')}`);
+    io.log(USAGE);
+    return 2;
+  }
   const allDirs = listProblemDirs(root);
   const issues: Issue[] = [];
   const dirs = slugs.length ? slugs.map((s) => path.join(root, s)) : allDirs;

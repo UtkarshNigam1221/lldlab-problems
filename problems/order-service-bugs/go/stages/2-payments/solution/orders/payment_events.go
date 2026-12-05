@@ -13,7 +13,10 @@ func NewPaymentEvents(service *OrderService) *PaymentEvents {
 
 func (p *PaymentEvents) Handle(event map[string]any) {
 	if event["type"] == "payment_failed" {
-		orderID, _ := event["order_id"].(int)
+		orderID, ok := event["order_id"].(int)
+		if !ok {
+			panic(Invalid("a payment_failed event needs an int order_id"))
+		}
 		if _, err := p.service.PaymentFailed(orderID); err != nil {
 			panic(err) // a service error crashes the consumer, as an uncaught exception does in the other languages
 		}
