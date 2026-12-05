@@ -5,7 +5,7 @@
 The order service is small and layered, and the rest of the company reaches it two ways:
 
 - the **mobile app** sends HTTP requests to `orders/router`;
-- the **payments team** sends events (for example "this payment failed") to `orders/payment_events`.
+- the **payments team** sends events (for example "this payment failed") to `orders/payment_events` (`payment-events` in TypeScript).
 
 Both hand the work to `OrderService` in `orders/service`, which keeps orders in `orders/repository` and
 asks the payment provider (`orders/payments`) for charges and refunds. `createApp()` / `create_app()` / `orders.NewApp()` in

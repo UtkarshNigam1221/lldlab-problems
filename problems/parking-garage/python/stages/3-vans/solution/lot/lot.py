@@ -1,4 +1,4 @@
-from lot.models import SpotCounts, SpotType
+from lot.models import Lot, SpotCounts, SpotType
 from lot.spot_rules import SPOT_RULES
 from vehicles.vehicle import Vehicle
 
@@ -22,5 +22,5 @@ class _SpotLot:
         return self._free.get(spot, 0)
 
 
-def create_lot(spots: SpotCounts) -> _SpotLot:
+def create_lot(spots: SpotCounts) -> Lot:
     return _SpotLot(spots)

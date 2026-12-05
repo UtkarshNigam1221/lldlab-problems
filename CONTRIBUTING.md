@@ -30,10 +30,11 @@ patterns: [strategy]
 tags: []
 authors: [your-github-handle]
 timeLimitMs: 5000
-languages: [typescript, go, python]    # any of go, python, typescript, javascript
+languages: [typescript, go, python]  # any of go, python, typescript, javascript
 entry:                         # the file that opens first; tests should only use it
   typescript: garage/garage.ts
   go: garage/garage.go
+  python: garage/garage.py
 readonly: ["vehicles/**"]      # globs users can see but not edit
 stages:
   - id: spots
@@ -59,7 +60,7 @@ stages:
 - Stages are cumulative: the user keeps their code, the next stage's `starter/` only **adds** files, and all earlier tests keep running.
 - `solution/` must pass every test of stages 1..N within half of `timeLimitMs`.
 - The combined starter must fail at least one of the stage's tests (for `refactor` problems: at least one of its tests or design checks). Stage 1, and every stage of a `debug` or `refactor` problem, must run without errors.
-- Every language has the same test names in each stage; the build compares them.
+- Every language has the same test names in each stage; `npm run problems -- test` (and CI) compares them.
 - Tests use `test(name, fn)` and `assertEqual(actual, expected)`. Test file names must be unique across stages.
 - No network or packages: relative imports only in JS/TS; no `js`, `urllib`, `http`, `socket`, `subprocess` in Python; no `net` (except `net/url` and `net/netip`), `os/exec`, `os/signal`, `plugin`, `syscall`, `unsafe` in Go.
 - Max 40 starter and test files per stage, 200 KB per problem.

@@ -15,7 +15,7 @@ func (p *PaymentEvents) Handle(event map[string]any) {
 	if event["type"] == "payment_failed" {
 		orderID, _ := event["order_id"].(int)
 		if _, err := p.service.PaymentFailed(orderID); err != nil {
-			panic(err)
+			panic(err) // a service error crashes the consumer, as an uncaught exception does in the other languages
 		}
 	}
 }

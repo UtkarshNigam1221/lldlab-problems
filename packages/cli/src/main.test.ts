@@ -20,8 +20,9 @@ describe('main', () => {
   });
 
   it('--require-languages fails a problem missing one', async () => {
-    const { io } = capture();
+    const { io, lines } = capture();
     expect(await main(['validate', '--root', fx('good'), '--require-languages', 'javascript,go'], io)).toBe(1);
+    expect(lines).toContain('✗ hello: listed problems must offer go; add it to languages');
   });
 
   it('validate fails with every issue listed', async () => {

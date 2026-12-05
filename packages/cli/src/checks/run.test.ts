@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
-import { executeJs } from 'lldlab-runner';
 import { loadProblem } from '../load';
-import type { RunOutput } from 'lldlab-runner';
+import { executeJs, type RunOutput } from 'lldlab-runner';
 import type { Execute } from '../runtimes';
 import { runChecks } from './run';
 
@@ -106,8 +105,7 @@ describe('runChecks', () => {
     };
     const fake = (names: string[], error?: string): Execute => async ({ tests }) => {
       const stages = tests.map((t) => t.stage);
-      const passed = (tests.length ? true : true);
-      return { stdout: '', ...(error ? { error } : {}), results: error ? [] : stages.flatMap((stage) => names.map((name) => ({ name, stage, file: 'x', passed, ms: 0 }))) } as RunOutput;
+      return { stdout: '', ...(error ? { error } : {}), results: error ? [] : stages.flatMap((stage) => names.map((name) => ({ name, stage, file: 'x', passed: true, ms: 0 }))) } as RunOutput;
     };
     // Starters must fail a test or runChecks reports that too, so parity is read off the parity messages only.
     const parity = (issues: { message: string }[]) => issues.map((i) => i.message).filter((m) => m.includes(' has no test '));
