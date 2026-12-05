@@ -19,6 +19,11 @@ describe('main', () => {
     expect(lines).toContain('✓ hello');
   });
 
+  it('--require-languages fails a problem missing one', async () => {
+    const { io } = capture();
+    expect(await main(['validate', '--root', fx('good'), '--require-languages', 'javascript,go'], io)).toBe(1);
+  });
+
   it('validate fails with every issue listed', async () => {
     const { io, lines } = capture();
     expect(await main(['validate', '--root', fx('bad-schema')], io)).toBe(1);

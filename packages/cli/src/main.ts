@@ -3,13 +3,14 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { lockdown, type Language } from 'lldlab-runner';
 import { checkCompiledSize, checkSlugsKept, compileProblem, fetchPublishedIndex, writeBuild } from './build';
+import { checkLanguages } from './checks/languages';
 import { staticChecks } from './checks/static';
 import { runChecks } from './checks/run';
 import type { Issue } from './issues';
 import { listProblemDirs, loadProblem, type ProblemSource } from './load';
 import { loadRuntimes } from './runtimes';
 
-const USAGE = 'usage: lldlab-problems <validate|test|build> [slug...] [--root problems] [--out dist] [--published <index.json URL>] [--yaegi-dir <dir>]';
+const USAGE = 'usage: lldlab-problems <validate|test|build> [slug...] [--root problems] [--out dist] [--published <index.json URL>] [--yaegi-dir <dir>] [--require-languages <comma list>]';
 
 export async function main(argv: string[], io: { log(s: string): void } = console): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -19,6 +20,7 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
       root: { type: 'string', default: 'problems' },
       out: { type: 'string', default: 'dist' },
       published: { type: 'string', default: '' },
+      'require-languages': { type: 'string', default: '' },
       'yaegi-dir': { type: 'string', default: process.env.LLDLAB_YAEGI_DIR ?? '' },
     },
   });
@@ -29,6 +31,7 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
   }
 
   const root = values.root!;
+  const required = values['require-languages']!.split(',').filter(Boolean) as Language[];
   const allDirs = listProblemDirs(root);
   const issues: Issue[] = [];
   const dirs = slugs.length ? slugs.map((s) => path.join(root, s)) : allDirs;
@@ -41,7 +44,7 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
     const { source, issues: loadIssues } = loadProblem(dir);
     issues.push(...loadIssues);
     if (!source) continue;
-    const found = [...staticChecks(source), ...checkCompiledSize(compileProblem(source))];
+    const found = [...staticChecks(source), ...checkLanguages(source, required), ...checkCompiledSize(compileProblem(source))];
     issues.push(...found);
     sources.push(source);
   }

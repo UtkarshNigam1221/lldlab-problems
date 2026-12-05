@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { executeJs } from 'lldlab-runner';
 import { loadProblem } from '../load';
+import type { RunOutput } from 'lldlab-runner';
+import type { Execute } from '../runtimes';
 import { runChecks } from './run';
 
 const load = (p: string) => loadProblem(fileURLToPath(new URL(`../../fixtures/${p}`, import.meta.url))).source!;
@@ -93,5 +95,39 @@ describe('runChecks', () => {
     src.stages.length = 1;
     const { issues } = await runChecks(src, runtimes);
     expect(issues.map((i) => i.message)).toEqual(['javascript stage codes: the starter passes every codes test and design check, so the part asks for nothing']);
+  });
+
+  describe('test-name parity', () => {
+    const twoLanguages = () => {
+      const src = structuredClone(load('good/hello'));
+      src.meta.languages = ['javascript', 'typescript'];
+      for (const s of src.stages) s.languages.typescript = structuredClone(s.languages.javascript!);
+      return src;
+    };
+    const fake = (names: string[], error?: string): Execute => async ({ tests }) => {
+      const stages = tests.map((t) => t.stage);
+      const passed = (tests.length ? true : true);
+      return { stdout: '', ...(error ? { error } : {}), results: error ? [] : stages.flatMap((stage) => names.map((name) => ({ name, stage, file: 'x', passed, ms: 0 }))) } as RunOutput;
+    };
+    // Starters must fail a test or runChecks reports that too, so parity is read off the parity messages only.
+    const parity = (issues: { message: string }[]) => issues.map((i) => i.message).filter((m) => m.includes(' has no test '));
+
+    it('flags a test name one language lacks', async () => {
+      const { issues } = await runChecks(twoLanguages(), { javascript: fake(['a', 'b']), typescript: fake(['a']) });
+      expect(parity(issues)).toContain('stage greet: typescript has no test "b" that javascript has');
+    });
+
+    it('ignores a language whose solution errored', async () => {
+      const { issues } = await runChecks(twoLanguages(), { javascript: fake(['a', 'b']), typescript: fake(['a'], 'boom') });
+      expect(parity(issues)).toEqual([]);
+      expect(issues.map((i) => i.message)).toContain("typescript stage greet: the solution doesn't run: boom");
+    });
+
+    it('skips parity for unlisted problems', async () => {
+      const src = twoLanguages();
+      src.meta.unlisted = true;
+      const { issues } = await runChecks(src, { javascript: fake(['a', 'b']), typescript: fake(['a']) });
+      expect(parity(issues)).toEqual([]);
+    });
   });
 });
