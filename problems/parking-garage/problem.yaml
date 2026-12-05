@@ -8,10 +8,11 @@ patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
-languages: [typescript, go]
+languages: [typescript, go, python]
 entry:
   typescript: garage/garage.ts
   go: garage/garage.go
+  python: garage/garage.py
 readonly:
   - vehicles/**
   - lot/models.*
