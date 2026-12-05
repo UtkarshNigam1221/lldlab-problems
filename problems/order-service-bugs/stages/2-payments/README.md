@@ -1,9 +1,9 @@
 # Failed payments
 
-From this part, `orders/router.py` and `orders/repository.py` are frozen: the mobile app depends on the API as it
+From this part, `orders/router` and `orders/repository` are frozen: the mobile app depends on the API as it
 is, and storage is moving to the shared database team.
 
-`charge()` only starts a payment. When it fails, the payments team sends `{"type": "payment_failed", "order_id": n}`,
+A charge only starts a payment. When it fails, the payments team sends a `payment_failed` event with the order's id,
 and the order must be cancelled. Since the integration shipped, support has three new bug reports:
 
 1. "A customer whose card was declined got a refund for money we never took."

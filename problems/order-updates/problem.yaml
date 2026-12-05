@@ -8,17 +8,18 @@ patterns: [observer]
 tags: []
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
-languages: [typescript, python]
+languages: [typescript, python, go]
 entry:
   typescript: orders/order-service.ts
   python: orders/order_service.py
+  go: orders/order_service.go
 readonly:
   - notifications/models.*
 stages:
   - id: updates
     title: Order updates
     checks:
-      - forbid: '\.(send|track|award|post)\('
+      - forbid: '\.([Ss]end|[Tt]rack|[Aa]ward|[Pp]ost)\('
         in: [orders/**]
         message: The order service shouldn't send updates itself; it reports what changed
   - id: preferences

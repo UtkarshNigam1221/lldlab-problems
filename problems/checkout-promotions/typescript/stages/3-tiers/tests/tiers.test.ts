@@ -61,3 +61,12 @@ test('GOLD worth nothing is left off the receipt', () => {
   const r = shopAt(WEDNESDAY, book(15)).checkout('c1', [], 'ana');
   assertEqual([pairs(r), reasons(r), r.total], [[], [], 15]);
 });
+
+test('weekends are UTC days, whatever time zone now is in', () => {
+  const fridayLate = shopAt('2026-10-09T23:30:00Z', book(1000)).checkout('c1', ['WEEKEND20']);
+  const saturdayEarly = shopAt('2026-10-10T00:30:00Z', book(1000)).checkout('c1', ['WEEKEND20']);
+  assertEqual(
+    [reasons(fridayLate), saturdayEarly.total],
+    [[['WEEKEND20', 'WEEKEND20 is only valid on weekends']], 800],
+  );
+});

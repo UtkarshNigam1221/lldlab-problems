@@ -32,6 +32,7 @@ export async function runChecks(src: ProblemSource, runtimes: Partial<Record<Lan
   const fail = (message: string) => issues.push({ problem: src.slug, message });
   const limit = Math.floor(src.meta.timeLimitMs / 2);
   const compiled = compileProblem(src);
+  const namesByStage = new Map<string, Map<Language, Set<string>>>();
 
   for (const lang of src.meta.languages) {
     const exec = runtimes[lang];
@@ -49,6 +50,12 @@ export async function runChecks(src: ProblemSource, runtimes: Partial<Record<Lan
       const sol = await exec({ files: s.languages[lang]!.solution, tests });
       let ms = Math.round(performance.now() - start);
       let message: string | undefined;
+      const names = new Set(sol.results.filter((r) => r.stage === s.id).map((r) => r.name));
+      if (names.size) {
+        const byLang = namesByStage.get(s.id) ?? new Map<Language, Set<string>>();
+        namesByStage.set(s.id, byLang);
+        byLang.set(lang, names);
+      }
       if (sol.error) message = `${where}: the solution doesn't run: ${sol.error}`;
       else if (!sol.results.length) message = `${where}: no tests ran`;
       else if (sol.results.some((r) => !r.passed)) message = `${where}: the solution fails ${describeFailures(sol)}`;
@@ -86,6 +93,19 @@ export async function runChecks(src: ProblemSource, runtimes: Partial<Record<Lan
       }
       if (message) fail(message);
       reports.push({ lang, stage: s.id, kind: 'starter', ok: !message, message, ms, output: st });
+    }
+  }
+
+  // Every language must test the same behaviours: a name one language has and another lacks is a gap.
+  if (!src.meta.unlisted) {
+    for (const [stage, byLang] of namesByStage) {
+      const all = new Set([...byLang.values()].flatMap((names) => [...names]));
+      for (const name of all) {
+        const have = [...byLang].filter(([, names]) => names.has(name)).map(([lang]) => lang);
+        for (const [lang, names] of byLang) {
+          if (!names.has(name)) fail(`stage ${stage}: ${lang} has no test "${name}" that ${have.join(', ')} ${have.length > 1 ? 'have' : 'has'}`);
+        }
+      }
     }
   }
   return { issues, reports };

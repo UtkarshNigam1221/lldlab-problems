@@ -8,10 +8,11 @@ patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
-languages: [typescript, python]
+languages: [typescript, python, go]
 entry:
   typescript: checkout/checkout-service.ts
   python: checkout/checkout_service.py
+  go: checkout/checkout_service.go
 readonly:
   - promotions/models.*
 stages:
