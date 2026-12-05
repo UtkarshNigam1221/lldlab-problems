@@ -14,4 +14,5 @@ the one you'll extend.
 **What you own:** everything in `notifications/` except `notifications/models.*` (the types the order service depends on).
 **What the tests do:** they only use `createShop()`, the way the rest of the shop does, and read what was sent.
 **Totals** are integer cents. **Times** are UTC; the tests fix the clock. Python uses snake_case names
-(`place_order`, `order_id`, `sms_opt_out`); webhook bodies are JSON and keep `orderId` in both languages.
+(`place_order`, `order_id`, `sms_opt_out`); Go uses `PlaceOrder`, `OrderID` and `SMSOptOut` (the shop is `NewShop`);
+webhook bodies are JSON and keep `orderId` in every language.
