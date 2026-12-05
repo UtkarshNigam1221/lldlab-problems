@@ -30,7 +30,7 @@ patterns: [strategy]
 tags: []
 authors: [your-github-handle]
 timeLimitMs: 5000
-languages: [typescript, go]    # any of go, python, typescript, javascript
+languages: [typescript, go, python]    # any of go, python, typescript, javascript
 entry:                         # the file that opens first; tests should only use it
   typescript: garage/garage.ts
   go: garage/garage.go
@@ -47,6 +47,7 @@ stages:
     frozen: [garage/**]        # read-only from this part on (optional)
 ```
 
+- `languages`: listed problems must offer `typescript`, `go` and `python`; the build and `npm run problems` enforce it. Unlisted problems are exempt.
 - `kind`: `implement` (build the missing piece of a working service), `refactor` (restructure working but rigid code; the tests already pass) or `debug` (fix failing tests).
 - `domain`: shown instead of `patterns` until the problem is solved, so the pattern isn't a spoiler.
 - `unlisted: true`: retires a problem. Slugs are permanent, so it stays published (drafts, past submissions and direct links keep working), but the site leaves it out of its lists. Use it when a problem is replaced by a new slug.
@@ -58,6 +59,7 @@ stages:
 - Stages are cumulative: the user keeps their code, the next stage's `starter/` only **adds** files, and all earlier tests keep running.
 - `solution/` must pass every test of stages 1..N within half of `timeLimitMs`.
 - The combined starter must fail at least one of the stage's tests (for `refactor` problems: at least one of its tests or design checks). Stage 1, and every stage of a `debug` or `refactor` problem, must run without errors.
+- Every language has the same test names in each stage; the build compares them.
 - Tests use `test(name, fn)` and `assertEqual(actual, expected)`. Test file names must be unique across stages.
 - No network or packages: relative imports only in JS/TS; no `js`, `urllib`, `http`, `socket`, `subprocess` in Python; no `net` (except `net/url` and `net/netip`), `os/exec`, `os/signal`, `plugin`, `syscall`, `unsafe` in Go.
 - Max 40 starter and test files per stage, 200 KB per problem.
