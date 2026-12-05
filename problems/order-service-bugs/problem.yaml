@@ -8,22 +8,24 @@ patterns: [repository]
 tags: [layered-architecture]
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
-languages: [python]
+languages: [python, typescript, go]
 entry:
   python: orders/app.py
+  typescript: orders/app.ts
+  go: orders/app.go
 readonly:
-  - orders/models.py
-  - orders/payments.py
+  - orders/models.*
+  - orders/payments.*
 stages:
   - id: fix
     title: Fix the reported bugs
     checks:
       - forbid: "\\.repo\\b|repository"
-        in: [orders/router.py, orders/payment_events.py]
+        in: [orders/router.*, orders/payment?events.*]
         message: The router and the payments consumer go through the service, not the repository
-      - forbid: "\\.status\\b"
-        in: [orders/router.py, orders/payment_events.py]
+      - forbid: "\\.[Ss]tatus\\b"
+        in: [orders/router.*, orders/payment?events.*]
         message: Order rules (is it cancelled?) belong in the service, not in its callers
   - id: payments
     title: Failed payments
-    frozen: [orders/router.py, orders/repository.py]
+    frozen: [orders/router.*, orders/repository.*]
