@@ -83,13 +83,10 @@ export function checkCompiledSize(p: CompiledProblem): Issue[] {
   return bytes > MAX_COMPILED_BYTES ? [{ problem: p.slug, message: `compiled problem is ${Math.ceil(bytes / 1024)} KB; the limit is 200 KB` }] : [];
 }
 
-// One-off: retired before launch, when nobody used them. Delete once the live index.json no longer lists them.
-const REMOVED_ONCE = new Set(['discount-strategy', 'parking-lot']);
-
 export function checkSlugsKept(published: ProblemIndex, slugs: string[]): Issue[] {
   const now = new Set(slugs);
   return published.problems
-    .filter((p) => !now.has(p.slug) && !REMOVED_ONCE.has(p.slug))
+    .filter((p) => !now.has(p.slug))
     .map((p) => ({ problem: p.slug, message: `published problem "${p.slug}" was removed or renamed; slugs are permanent` }));
 }
 
