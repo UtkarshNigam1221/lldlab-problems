@@ -50,13 +50,11 @@ export async function runChecks(src: ProblemSource, runtimes: Partial<Record<Lan
       const sol = await exec({ files: s.languages[lang]!.solution, tests });
       let ms = Math.round(performance.now() - start);
       let message: string | undefined;
-      const names = new Set(sol.results.filter((r) => r.stage === s.id).map((r) => r.name));
       // A run that errored part-way has a partial list; comparing it would report tests as missing. An empty set is kept
       // so a language with no tests for this stage is reported as missing them.
       if (!sol.error) {
-        const byLang = namesByStage.get(s.id) ?? new Map<Language, Set<string>>();
-        namesByStage.set(s.id, byLang);
-        byLang.set(lang, names);
+        const names = new Set(sol.results.filter((r) => r.stage === s.id).map((r) => r.name));
+        namesByStage.set(s.id, (namesByStage.get(s.id) ?? new Map<Language, Set<string>>()).set(lang, names));
       }
       if (sol.error) message = `${where}: the solution doesn't run: ${sol.error}`;
       else if (!sol.results.length) message = `${where}: no tests ran`;

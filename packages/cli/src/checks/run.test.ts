@@ -103,22 +103,14 @@ describe('runChecks', () => {
       for (const s of src.stages) s.languages.typescript = structuredClone(s.languages.javascript!);
       return src;
     };
-    const fake = (names: string[], error?: string): Execute => async ({ tests }) => {
-      const stages = tests.map((t) => t.stage);
-      return { stdout: '', ...(error ? { error } : {}), results: error ? [] : stages.flatMap((stage) => names.map((name) => ({ name, stage, file: 'x', passed: true, ms: 0 }))) } as RunOutput;
-    };
+    const fake = (names: string[]): Execute => async ({ tests }) =>
+      ({ stdout: '', results: tests.flatMap(({ stage }) => names.map((name) => ({ name, stage, file: 'x', passed: true, ms: 0 }))) }) as RunOutput;
     // Starters must fail a test or runChecks reports that too, so parity is read off the parity messages only.
     const parity = (issues: { message: string }[]) => issues.map((i) => i.message).filter((m) => m.includes(' has no test '));
 
     it('flags a test name one language lacks', async () => {
       const { issues } = await runChecks(twoLanguages(), { javascript: fake(['a', 'b']), typescript: fake(['a']) });
       expect(parity(issues)).toContain('stage greet: typescript has no test "b" that javascript has');
-    });
-
-    it('ignores a language whose solution errored', async () => {
-      const { issues } = await runChecks(twoLanguages(), { javascript: fake(['a', 'b']), typescript: fake(['a'], 'boom') });
-      expect(parity(issues)).toEqual([]);
-      expect(issues.map((i) => i.message)).toContain("typescript stage greet: the solution doesn't run: boom");
     });
 
     it('ignores a language whose solution errored part-way', async () => {

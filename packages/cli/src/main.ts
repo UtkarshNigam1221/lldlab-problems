@@ -3,7 +3,6 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { LANGUAGES, lockdown, type Language } from 'lldlab-runner';
 import { checkCompiledSize, checkSlugsKept, compileProblem, fetchPublishedIndex, writeBuild } from './build';
-import { checkLanguages } from './checks/languages';
 import { staticChecks } from './checks/static';
 import { runChecks } from './checks/run';
 import type { Issue } from './issues';
@@ -50,7 +49,12 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
     const { source, issues: loadIssues } = loadProblem(dir);
     issues.push(...loadIssues);
     if (!source) continue;
-    const found = [...staticChecks(source), ...checkLanguages(source, required), ...checkCompiledSize(compileProblem(source))];
+    const missing = source.meta.unlisted ? [] : required.filter((lang) => !source.meta.languages.includes(lang));
+    const found = [
+      ...staticChecks(source),
+      ...missing.map((lang) => ({ problem: source.slug, message: `listed problems must offer ${lang}; add it to languages` })),
+      ...checkCompiledSize(compileProblem(source)),
+    ];
     issues.push(...found);
     sources.push(source);
   }
