@@ -20,7 +20,7 @@ stages:
   - id: fix
     title: Fix the reported bugs
     checks:
-      - forbid: "\\.repo\\b|repository"
+      - forbid: "\\.repo\\b|[Rr]epository"
         in: [orders/router.*, orders/payment?events.*]
         message: The router and the payments consumer go through the service, not the repository
       - forbid: "\\.[Ss]tatus\\b"
