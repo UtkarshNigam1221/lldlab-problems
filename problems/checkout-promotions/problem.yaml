@@ -8,17 +8,18 @@ patterns: [strategy]
 tags: []
 authors: [UtkarshNigam1221]
 timeLimitMs: 5000
-languages: [typescript, python]
+languages: [typescript, python, go]
 entry:
   typescript: checkout/checkout-service.ts
   python: checkout/checkout_service.py
+  go: checkout/checkout_service.go
 readonly:
   - promotions/models.*
 stages:
   - id: promos
     title: Promo codes
     checks:
-      - forbid: "SAVE10|FLAT500|BOGO|WEEKEND20|gold"
+      - forbid: "SAVE10|FLAT500|BOGO|WEEKEND20|[Gg]old"
         in: [checkout/**, cart/**]
         message: Checkout and cart shouldn't know specific promotions
   - id: stacking

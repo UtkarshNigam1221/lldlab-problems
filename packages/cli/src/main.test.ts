@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,25 @@ describe('main', () => {
     const { io, lines } = capture();
     expect(await main(['validate', '--root', fx('good')], io)).toBe(0);
     expect(lines).toContain('✓ hello');
+  });
+
+  it('--require-languages fails a problem missing one', async () => {
+    const { io, lines } = capture();
+    expect(await main(['validate', '--root', fx('good'), '--require-languages', 'javascript,go'], io)).toBe(1);
+    expect(lines).toContain('✗ hello: listed problems must offer go; add it to languages');
+  });
+
+  it('--require-languages skips unlisted problems', async () => {
+    const root = mkdtempSync(path.join(os.tmpdir(), 'unlisted-'));
+    cpSync(fx('good/hello'), path.join(root, 'hello'), { recursive: true });
+    writeFileSync(path.join(root, 'hello/problem.yaml'), `unlisted: true\n${readFileSync(fx('good/hello/problem.yaml'), 'utf8')}`);
+    expect(await main(['validate', '--root', root, '--require-languages', 'javascript,go'], capture().io)).toBe(0);
+  });
+
+  it('--require-languages rejects an unknown language', async () => {
+    const { io, lines } = capture();
+    expect(await main(['validate', '--root', fx('good'), '--require-languages', 'typescript,golang'], io)).toBe(2);
+    expect(lines[0]).toBe('--require-languages: unknown golang; use javascript, typescript, python, go');
   });
 
   it('validate fails with every issue listed', async () => {

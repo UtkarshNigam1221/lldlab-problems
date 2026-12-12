@@ -82,3 +82,5 @@ def _():
     friday_utc = datetime(2026, 10, 10, 2, tzinfo=timezone(timedelta(hours=5)))  # Saturday locally
     r = shop_at(friday_utc, ("book", 1000, 1)).checkout("c1", ["WEEKEND20"])
     assertEqual(reasons(r), [("WEEKEND20", "WEEKEND20 is only valid on weekends")])
+    saturday_utc = datetime(2026, 10, 9, 19, 30, tzinfo=timezone(timedelta(hours=-5)))  # Friday locally
+    assertEqual(shop_at(saturday_utc, ("book", 1000, 1)).checkout("c1", ["WEEKEND20"]).total, 800)

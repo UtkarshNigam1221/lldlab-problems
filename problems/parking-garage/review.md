@@ -14,7 +14,7 @@
   vehicle takes the first type that accepts it and has room, so a motorcycle walks motorcycle, compact,
   large, and an electric car walks ev, compact, large, without either being written down as a special case.
 - **The lot owns the mechanism.** Counting free spots, taking one and giving it back are written once in
-  `lot.ts`; across all three parts that file didn't change. Only the rule list did.
+  `lot/lot`; across all three parts that file didn't change. Only the rule list did.
 - **The garage knows nothing about vehicles.** That's why `garage/` and `tickets/` could be frozen from
   part 2 without blocking anything, and why the design check holds.
 
