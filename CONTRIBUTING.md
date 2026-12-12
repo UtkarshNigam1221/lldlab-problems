@@ -82,6 +82,18 @@ npm run problems -- test <slug>
 
 Go uses the published runtime unless `LLDLAB_YAEGI_DIR` points at a local `npm run build:yaegi` output.
 
+## Opening the PR
+
+GitHub fills in the description from [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md). For a new or changed problem, fill in every section:
+
+- **Problem:** slug, title, kind, difficulty, domain, patterns and languages, as in `problem.yaml`. For a change to a published problem, say what changes for users who are part-way through it.
+- **The ticket:** the service, who wants the change and what's missing, in 2–3 sentences.
+- **What it teaches:** the design idea and the shortcut or mistake the problem is built to catch. Spoilers are fine; this is for reviewers.
+- **Stages:** one row per stage: what the user does, its new tests, and its design checks and frozen globs. For a debug problem, list each planted bug, its layer and the test that catches it.
+- **Checklist:** tick each item only after you have checked it. For design checks, make a rule-breaking edit in every language and confirm the check catches it. Go's capitalised names are the usual gap.
+
+For changes that aren't problems (CLI, runner, CI), replace the template with what changed, why and how you tested it.
+
 ## Review
 
 Every PR needs the maintainer's review. Reviewers read all code that will run in users' browsers, check that READMEs describe the requirement (or, for debug problems, the symptoms) without giving away the solution, and that tests match the README.
