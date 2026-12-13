@@ -40,4 +40,4 @@ Anything else (CLI, runner, CI)? Delete the template and describe what changed, 
 - [ ] READMEs describe the requirement (debug: the symptoms) without giving away the solution
 - [ ] Later stages don't contradict earlier tests
 - [ ] No network, packages or blocked modules
-- [ ] No company names, and not copied from a real interview question ([ground rules](../blob/main/CONTRIBUTING.md#ground-rules))
+- [ ] Not copied from a real interview question ([ground rules](../blob/main/CONTRIBUTING.md#ground-rules))

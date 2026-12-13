@@ -17,7 +17,6 @@ Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 LLDLab teaches the kinds of design problems being asked. It doesn't publish anyone's interview questions.
 
-- **No company names.** Not in titles, tags, READMEs, code, test names, issues or commit messages. Don't write "asked at X".
 - **Inspired by, never copied.** If an interview gave you the idea, change the domain, the names and the details, and keep the design challenge. Problems are rebuilt as a ticket for a made-up team, with their own codebase, tests and parts, so a pasted question doesn't fit anyway.
 - **Takedowns.** If you believe a problem reproduces a confidential question or your own work, [open an issue](https://github.com/UtkarshNigam1221/lldlab-problems/issues/new) or contact a maintainer through their GitHub profile. It's taken down first and discussed after.
 - **Credit is optional.** `authors` puts your GitHub handle on the problem page. Leave it as `authors: []` to stay unnamed on the site. The pull request still shows on GitHub under the account that opened it.
