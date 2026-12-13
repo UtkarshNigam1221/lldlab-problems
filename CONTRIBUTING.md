@@ -13,6 +13,16 @@ Listed problems need TypeScript, Go and Python. If you only know one, open a dra
 
 Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Ground rules
+
+Problems are original, even when a real interview inspired them.
+
+- **Write it in your own words.** If an interview gave you the idea, use your own domain, names and details, and keep the design challenge. Problems are rebuilt as a ticket for a made-up team, with their own codebase, tests and parts, so a pasted question doesn't fit anyway.
+- **Takedowns.** If you believe a problem reproduces a confidential question or your own work, [open an issue](https://github.com/UtkarshNigam1221/lldlab-problems/issues/new) or contact a maintainer through their GitHub profile. It's taken down first and discussed after.
+- **Credit is optional.** `authors` puts your GitHub handle on the problem page. Leave it as `authors: []` to stay unnamed on the site. The pull request still shows on GitHub under the account that opened it.
+
+By contributing, you agree that your contribution is licensed under the repository's [MIT license](LICENSE).
+
 ## Start a problem
 
 ```bash
@@ -51,7 +61,7 @@ kind: implement                # implement | refactor | debug
 domain: Parking · Operations   # shown instead of patterns until the problem is solved (optional)
 patterns: [strategy]
 tags: []
-authors: [your-github-handle]
+authors: [your-github-handle]   # or [] to stay unnamed on the site
 timeLimitMs: 5000
 languages: [typescript, go, python]  # any of go, python, typescript, javascript
 entry:                         # the file that opens first; tests should only use it

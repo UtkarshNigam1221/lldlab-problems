@@ -65,4 +65,4 @@ npm only lets you add a Trusted Publisher to a package that already exists, so t
 2. Push the matching tag. Its workflow run fails at the publish step because that version already exists; that's expected.
 3. On npmjs.com: the package, then **Settings**, then **Trusted Publisher**, then **GitHub Actions**, with owner `UtkarshNigam1221`, repository `lldlab-problems` and the package's workflow file. Also set **Publishing access** to require 2FA and disallow tokens.
 
-MIT licensed.
+[MIT](LICENSE), except `packages/yaegi-runtime`, which ships under Apache-2.0 like the Yaegi interpreter it wraps.
