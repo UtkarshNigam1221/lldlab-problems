@@ -1,5 +1,18 @@
 # Contributing a problem
 
+Problems are open source and every author is credited on the problem page ("Written by @you"). You don't need to write a whole problem to help:
+
+| You can | Effort | How |
+|---|---|---|
+| Report a wrong test, unclear README or hint that gives too much away | 5 min | [Report a problem issue](https://github.com/UtkarshNigam1221/lldlab-problems/issues/new?template=problem-bug.yml), or the link under any problem's roadmap on lldlab.com |
+| Propose a problem: the ticket and what it teaches | 15 min | [Propose a problem](https://github.com/UtkarshNigam1221/lldlab-problems/issues/new?template=problem-proposal.yml) |
+| Add hints or a design review (`hints.md`, `review.md`) to a problem | an hour | A PR |
+| Build a [proposed problem](https://github.com/UtkarshNigam1221/lldlab-problems/issues?q=is%3Aopen+label%3A%22problem+idea%22) | a day or two | Comment on the issue first, then a PR |
+
+Listed problems need TypeScript, Go and Python. If you only know one, open a draft PR in that language and say so: someone else can port it before it's listed.
+
+Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Layout
 
 ```
