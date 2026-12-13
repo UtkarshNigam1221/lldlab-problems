@@ -13,6 +13,16 @@ Listed problems need TypeScript, Go and Python. If you only know one, open a dra
 
 Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Start a problem
+
+```bash
+npm ci
+npm run problems -- new <slug> --author <your-github-handle>
+npm run problems -- test <slug>
+```
+
+`new` creates a one-part problem in TypeScript, Go and Python that already passes `test`: the starter fails and the solution passes. Replace the placeholder greeter with your service one piece at a time, re-running `test` as you go. Use `--languages typescript` to start in one language.
+
 ## Layout
 
 ```
