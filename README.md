@@ -10,6 +10,7 @@ Open-source low-level design problems for [LLDLab](https://lldlab.com). Problems
 ```bash
 npm ci
 npm run problems -- test parking-garage
+npm run problems -- new my-problem   # start your own; see CONTRIBUTING.md
 ```
 
 ## Publishing

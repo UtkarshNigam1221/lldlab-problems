@@ -8,8 +8,12 @@ import { runChecks } from './checks/run';
 import type { Issue } from './issues';
 import { listProblemDirs, loadProblem, type ProblemSource } from './load';
 import { loadRuntimes } from './runtimes';
+import { scaffold } from './scaffold';
 
-const USAGE = 'usage: lldlab-problems <validate|test|build> [slug...] [--root problems] [--out dist] [--published <index.json URL>] [--yaegi-dir <dir>] [--require-languages <comma list>]';
+const USAGE = [
+  'usage: lldlab-problems <validate|test|build> [slug...] [--root problems] [--out dist] [--published <index.json URL>] [--yaegi-dir <dir>] [--require-languages <comma list>]',
+  '       lldlab-problems new <slug> [--author <github handle>] [--languages <comma list>] [--root problems]',
+].join('\n');
 
 export async function main(argv: string[], io: { log(s: string): void } = console): Promise<number> {
   const { values, positionals } = parseArgs({
@@ -21,9 +25,12 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
       published: { type: 'string', default: '' },
       'require-languages': { type: 'string', default: '' },
       'yaegi-dir': { type: 'string', default: process.env.LLDLAB_YAEGI_DIR ?? '' },
+      author: { type: 'string' },
+      languages: { type: 'string' },
     },
   });
   const [command, ...slugs] = positionals;
+  if (command === 'new') return newProblem(slugs, values, io);
   if (!['validate', 'test', 'build'].includes(command ?? '')) {
     io.log(USAGE);
     return 2;
@@ -96,5 +103,27 @@ export async function main(argv: string[], io: { log(s: string): void } = consol
     const written = writeBuild(values.out!, compiled.map(({ p }) => p), new Date(), reviews);
     io.log(`wrote ${written.length} files to ${values.out}`);
   }
+  return 0;
+}
+
+/** `new <slug>`: a one-part problem that already passes `test`, to replace with your own. */
+function newProblem(slugs: string[], values: { root?: string; author?: string; languages?: string; 'require-languages'?: string }, io: { log(s: string): void }): number {
+  if (slugs.length !== 1) {
+    io.log(USAGE);
+    return 2;
+  }
+  // `npm run problems` passes the listed-problem languages as --require-languages: use them unless --languages says otherwise.
+  const languages = (values.languages || values['require-languages'] || 'typescript,go,python').split(',').filter(Boolean) as Language[];
+  const r = scaffold(values.root!, slugs[0], { author: values.author, languages });
+  if (!r.ok) {
+    io.log(`✗ ${r.error}`);
+    return 1;
+  }
+  io.log(`created ${r.dir}:`);
+  for (const f of r.files) io.log(`  ${f}`);
+  io.log('');
+  io.log(`It already passes: npm run problems -- test ${slugs[0]}`);
+  io.log(`Next: fill in problem.yaml${values.author ? '' : ' (authors: your GitHub handle)'}, README.md and stages/1-greet/README.md, then replace`);
+  io.log('the greeter with your service. Rename the part by changing its id in problem.yaml and its folders. See CONTRIBUTING.md.');
   return 0;
 }
