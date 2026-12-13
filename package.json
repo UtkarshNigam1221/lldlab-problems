@@ -1,5 +1,6 @@
 {
   "name": "lldlab-problems-repo",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "workspaces": [

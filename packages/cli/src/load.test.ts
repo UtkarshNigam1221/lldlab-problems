@@ -86,6 +86,12 @@ describe('loadProblem', () => {
     writeFileSync(path.join(dir, 'problem.yaml'), yaml('    checks:\n      - { forbid: x, in: [a.js], message: m, extra: 1 }\n'));
     expect(loadProblem(dir).issues.map((i) => i.message)).toContainEqual(expect.stringMatching(/stages\/0\/checks\/0: must NOT have additional properties/));
   });
+  it('accepts an empty authors list (unnamed contributor)', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'promo-'));
+    cpSync(fx('design/promo'), dir, { recursive: true });
+    writeFileSync(path.join(dir, 'problem.yaml'), `slug: promo\ntitle: P\nsummary: s\ndifficulty: easy\nkind: refactor\npatterns: []\nauthors: []\ntimeLimitMs: 5000\nlanguages: [javascript]\nentry: { javascript: checkout.js }\nstages:\n  - id: codes\n    title: C\n  - id: stack\n    title: S\n`);
+    expect(loadProblem(dir).issues).toEqual([]);
+  });
 });
 
 describe('listProblemDirs', () => {
