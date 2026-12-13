@@ -8,7 +8,7 @@ body:
       value: |
         Problems are small working services with a missing piece, written as a ticket from a team. See `problems/checkout-promotions` for an example. You don't have to build it yourself: say below whether you'd like to.
 
-        **Don't paste an interview question.** Describe the design challenge in your own words; see the [ground rules](https://github.com/UtkarshNigam1221/lldlab-problems/blob/main/CONTRIBUTING.md#ground-rules).
+        Describe the design challenge in your own words, even if a real interview inspired it; see the [ground rules](https://github.com/UtkarshNigam1221/lldlab-problems/blob/main/CONTRIBUTING.md#ground-rules).
   - type: input
     id: domain
     attributes:
