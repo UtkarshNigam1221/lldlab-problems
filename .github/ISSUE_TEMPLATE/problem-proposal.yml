@@ -1,0 +1,52 @@
+name: Propose a problem
+description: An idea for a new problem. No code needed; a good ticket is the hardest part.
+title: "Problem idea: "
+labels: ["problem idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Problems are small working services with a missing piece, written as a ticket from a team. See `problems/checkout-promotions` for an example. You don't have to build it yourself: say below whether you'd like to.
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: The kind of system, e.g. "Pricing · Checkout" or "Parking · Operations".
+    validations:
+      required: true
+  - type: textarea
+    id: ticket
+    attributes:
+      label: The ticket
+      description: 2–3 sentences. The service, who wants the change and what's missing.
+    validations:
+      required: true
+  - type: textarea
+    id: teaches
+    attributes:
+      label: What it teaches
+      description: The design idea (pattern, principle) and the shortcut or mistake the problem should catch. Spoilers are fine.
+    validations:
+      required: true
+  - type: textarea
+    id: stages
+    attributes:
+      label: Parts
+      description: Optional. How it could grow over 2–3 parts, each adding a requirement that rewards a good design in the earlier ones.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [implement, refactor, debug, not sure]
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to build it?
+      options:
+        - Yes, all three languages (TypeScript, Go, Python)
+        - Yes, in one language; I'd like help porting it
+        - No, just the idea
+    validations:
+      required: true

@@ -1,0 +1,37 @@
+name: Report a problem issue
+description: A wrong or flaky test, an unclear README, a hint that gives too much away, a language that behaves differently.
+labels: ["bug"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem
+      description: The slug, from the URL (lldlab.com/problem/<slug>).
+      placeholder: parking-garage
+    validations:
+      required: true
+  - type: input
+    id: part
+    attributes:
+      label: Part
+      placeholder: Part 2 · Motorcycles and chargers
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [TypeScript, Go, Python, JavaScript, All or not language-specific]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What you expected, and what happened instead. For a test, its name and the message it showed.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Your code (optional)
+      description: Only what's needed to show the issue. It may contain a solution, so it's fine to leave this out.
+      render: text

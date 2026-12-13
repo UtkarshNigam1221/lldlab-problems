@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to write a problem
+    url: https://github.com/UtkarshNigam1221/lldlab-problems/blob/main/CONTRIBUTING.md
+    about: The layout, the rules and how to test a problem locally.

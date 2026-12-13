@@ -2,7 +2,7 @@
 
 Open-source low-level design problems for [LLDLab](https://lldlab.com). Problems are small multi-file projects with failing tests; you make them pass, one stage at a time. Some are `debug` problems: a working service with planted bugs.
 
-- `problems/<slug>/`: the problems. See [CONTRIBUTING.md](CONTRIBUTING.md) to add one.
+- `problems/<slug>/`: the problems. See [CONTRIBUTING.md](CONTRIBUTING.md) to add one, or to help with a smaller change: reporting an issue, proposing a problem or adding hints.
 - `packages/runner`: `lldlab-runner`, the in-browser test runner the site uses.
 - `packages/cli`: validates, tests and builds problems.
 - `packages/yaegi-runtime`: the Go interpreter (Yaegi) compiled to WebAssembly.
