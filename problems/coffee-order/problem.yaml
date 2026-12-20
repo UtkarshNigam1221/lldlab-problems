@@ -1,0 +1,28 @@
+slug: coffee-order
+title: Coffee Order
+summary: Layered pricing for a working cafe counter, designed to survive seasonal add-ons and sizes that scale only some add-ons.
+difficulty: easy
+kind: implement
+domain: Food · Ordering
+patterns: [decorator]
+tags: []
+authors: [UtkarshNigam1221]
+timeLimitMs: 5000
+languages: [typescript, go, python]
+entry:
+  typescript: cafe/cafe.ts
+  go: cafe/cafe.go
+  python: cafe/cafe.py
+readonly:
+  - drinks/models.*
+  - drinks/base.*
+stages:
+  - id: addons
+    title: Add-ons that stack
+    checks:
+      - forbid: "[Ee]xtra[-_]?[Ss]hot|[Oo]at[-_]?[Mm]ilk|[Vv]anilla[-_]?[Ss]yrup|[Pp]umpkin[-_]?[Ss]pice|[Cc]innamon|[Ss]yrup"
+        in: [cafe/**, drinks/base.*]
+        message: The cafe and the plain base drink shouldn't know specific add-ons
+  - id: sizes
+    title: Sizes and seasonal add-ons
+    frozen: [cafe/**]
