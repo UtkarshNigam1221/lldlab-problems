@@ -54,7 +54,7 @@ jobs:
       # Validates every problem (including permanent slugs against the live index), then compiles; no solutions in dist/.
       - run: npm run problems -- build --out dist --published "$PROBLEMS_URL/index.json"
         if: steps.current.outputs.publish == 'true'
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         if: steps.current.outputs.publish == 'true'
         with:
           role-to-assume: ${{ vars.PROBLEMS_PUBLISH_ROLE_ARN }}
